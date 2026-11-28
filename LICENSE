@@ -1,0 +1,35 @@
+Web Testing Suite™ Commercial Software License & Terms of Service Notice
+
+Copyright (c) 2026 Web Testing Suite (webtestingsuite.com). All rights reserved.
+
+This software, client packages, CLI, GitHub Action, and associated documentation files
+("Software") are the proprietary and confidential intellectual property of Web Testing Suite.
+
+1. ACCESS AND SUBSCRIPTION ELIGIBILITY:
+   Access to and use of this Software and its underlying scanning API is strictly restricted
+   to authenticated subscribers with an active, paid Web Testing Suite subscription (Pro,
+   Teams, or Enterprise plan) with API access entitlements. Accounts on the Free plan or accounts
+   without active paid subscriptions are expressly prohibited from accessing or using this Software
+   via API, CLI, or CI/CD integrations.
+
+2. AUTHENTICATION & MULTI-FACTOR ENFORCEMENT (PASSWORD & TOTP):
+   Access to this Software and generation of client API credentials requires primary authentication
+   (email/password or SSO) combined with step-up Time-based One-Time Password (TOTP) multi-factor
+   authentication. API keys are cryptographically generated, hashed at rest, and can only be minted
+   by authenticated workspace administrators who have verified their identity with password and TOTP.
+
+3. PLAN QUOTAS & METERING:
+   All security scans initiated directly or indirectly through this Software (including local terminal
+   invocations, automated CI/CD pipelines, scheduled monitoring, and AI agent integrations) are metered
+   and deducted from the subscriber's unified monthly scan quota pursuant to the customer's plan terms.
+
+4. PROHIBITED USES:
+   You may not:
+   a. Distribute, sublicense, rent, lease, or resell the Software to any unauthorized third party;
+   b. Decompile, disassemble, reverse engineer, or attempt to derive source code from any server components;
+   c. Circumvent or attempt to defeat authentication, TOTP verification, plan limits, or security access controls;
+   d. Use the Software for unauthorized penetration testing, denial of service, or unlawful activities.
+
+5. TERMS OF SERVICE:
+   Use of this Software constitutes agreement to the Web Testing Suite Terms of Service and Privacy
+   Policy available at https://webtestingsuite.com/terms.
