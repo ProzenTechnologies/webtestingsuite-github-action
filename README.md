@@ -120,3 +120,7 @@ Run tests with no custom GitHub Action installation required:
 
 Authenticated developers can download the standalone pre-packaged GitHub Action directly:
 - `GET https://webtestingsuite.com/api/developer/packages/github-action`
+
+## License
+
+Commercial software. Copyright (c) 2026 Prozen Technologies OPC Pvt Ltd. All rights reserved. Web Testing Suite is a product of Prozen Technologies OPC Pvt Ltd. Use is governed by the LICENSE file included with this package and the [Terms of Service](https://webtestingsuite.com/terms-of-service).
