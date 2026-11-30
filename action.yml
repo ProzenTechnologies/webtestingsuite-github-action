@@ -1,0 +1,36 @@
+name: Web Testing Suite run
+description: Run your web tests on a website, fail the job below a score, and write SARIF, JUnit or HTML files for later steps.
+branding: { icon: shield, color: blue }
+inputs:
+  url: { description: Website to test (https://...), required: true }
+  api-key: { description: 'WTS API key. Store it as a secret.', required: true }
+  api-url: { description: Address of your WTS installation, required: true }
+  level: { description: 'quick, full or custom', default: quick }
+  frameworks: { description: 'Comma-separated framework ids for level custom (release-readiness, performance-reliability)', default: '' }
+  project-id: { description: Project to file the run under, default: '' }
+  repo-path: { description: 'Directory of the checked-out repository to analyse together with the site (check it out first). Source files are uploaded; same run-minute allowance and credits as any run, more credits for each language found.', default: '' }
+  fail-under: { description: Fail the job if the score is lower than this (0-100), default: '' }
+  fail-on: { description: 'Fail the job if an issue of this severity or worse exists: critical, high, medium, low, none', default: none }
+  min-coverage: { description: 'Fail the job if less than this share (0-100) of the pages found was tested; 100 also fails a run that left any area unchecked', default: '' }
+  run-rest: { description: 'When a plan page limit left pages untested, run up to this many more runs of them (0-10; Pro and above, each counts against your quota)', default: '0' }
+  scan-rest: { description: 'The same as run-rest, kept so existing workflows keep working', default: '' }
+  sarif-file: { description: 'Write SARIF 2.1.0 here (upload it with github/codeql-action/upload-sarif)', default: '' }
+  sarif-target: { description: 'Repository file to associate web findings with in Code Scanning (default: index.html)', default: '' }
+  junit-file: { description: Write JUnit XML here, default: '' }
+  html-file: { description: Write a self-contained HTML report here, default: '' }
+  timeout: { description: Seconds to wait for the run, default: '900' }
+  agent: { description: 'true: run the test from this job with the self-hosted agent, so the url may be localhost or a private address (Pro and above)', default: 'false' }
+  agent-credential: { description: 'The agent credential (wtsa_...) from Settings > Agents. Store it as a secret.', default: '' }
+  agent-targets: { description: 'What the agent may test (hosts, host:port, IPv4 ranges); default: the host of url', default: '' }
+  agent-version: { description: 'Major version of @webtestingsuite/agent to run', default: '2' }
+outputs:
+  run-id: { description: The run id }
+  scan-id: { description: The same as run-id, kept so existing workflows keep working }
+  score: { description: Overall score, 0-100 }
+  passed: { description: 'true or false' }
+  report-url: { description: Link to the full report }
+  coverage: { description: 'complete, sampled or partial: how much of the site the run covered' }
+  pages-remaining: { description: Pages found but not tested }
+runs:
+  using: node24
+  main: dist/index.mjs
