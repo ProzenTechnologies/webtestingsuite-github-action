@@ -1,4 +1,4 @@
-# Web Testing Suite (GitHub Action)
+# Web Testing Suite Run (GitHub Action)
 
 Run Web Testing Suite test runs against your website and APIs, and gate the build on the result, directly inside GitHub Actions workflows.
 
@@ -42,7 +42,7 @@ jobs:
 ```
 
 ### Analysing the repository too
-Set `repo-path` to the checked-out folder to analyse its source in the same run. The files are uploaded to your WTS workspace (dependency, build and tool folders, binaries and very large files are left out and logged; at most 3,000 files and about 7.5 MB, and hitting a limit makes the run partial). The run is metered like any other, in run-minutes against the monthly allowance, with more credits reserved for each source language found. There is no free or offline repository scan, and the API key's plan must include API access.
+Set `repo-path` to the checked-out folder to analyse its source in the same run. The files are uploaded to your WTS workspace (dependency, build and tool folders, binaries and very large files are left out and logged; at most 3,000 files and about 7.5 MB, and hitting a limit makes the run partial). The run counts against the monthly run allowance like any other. There is no free or offline repository scan, and the API key's plan must include API access.
 
 ### Option 2: Extracted Action (no dependency on the public repository)
 From the Action zip (`/api/developer/packages/github-action` on your workspace's developer page), extracted into your repository:
@@ -90,11 +90,12 @@ Run tests with no custom GitHub Action installation required:
 | `level` | Test level: `quick`, `full`, or `custom` | No | `quick` |
 | `frameworks` | Comma-separated list of framework IDs (release-readiness, performance-reliability) (used when `level: custom`) | No | `""` |
 | `project-id` | Optional WTS project ID to file the run under | No | `""` |
-| `repo-path` | Directory of the checked-out repository to analyse together with the site (run `actions/checkout` first). Source files are uploaded and the run uses the same run-minute allowance and credits as any other, with more credits for each language found. Needs a plan with API access. | No | `""` |
+| `repo-path` | Directory of the checked-out repository to analyse together with the site (run `actions/checkout` first). Source files are uploaded and the run counts against the same monthly run allowance as any other. Needs a plan with API access. | No | `""` |
 | `fail-under` | Fail the job if the score is lower than this threshold (`0`–`100`) | No | `""` |
 | `fail-on` | Fail the job if issues at or above this severity exist: `critical`, `high`, `medium`, `low`, `none` | No | `none` |
 | `min-coverage` | Fail the job if less than this share (`0`–`100`) of the pages found was tested. `100` also fails a run that left any area unchecked | No | `""` |
 | `run-rest` | When a plan's page limit left pages untested, run up to this many more runs of them (`0`–`10`). Pro and above; each counts against your quota. `scan-rest` is the same input under its old name | No | `0` |
+| `on-pages-left` | What to do when pages are still left after the run and any follow-ups: `ignore`, `warn` or `fail` | No | `warn` |
 | `sarif-file` | File path to write SARIF 2.1.0 output (for `upload-sarif@v3`) | No | `""` |
 | `sarif-target` | Target repository file to anchor web findings to in Code Scanning | No | `index.html` |
 | `junit-file` | File path to write JUnit XML results for CI test reporters | No | `""` |
@@ -111,6 +112,9 @@ Run tests with no custom GitHub Action installation required:
 | `score` | Overall test score (`0`–`100`) |
 | `coverage` | `complete`, `sampled` or `partial`: how much of the site the run covered (of the last run when `run-rest` ran) |
 | `pages-remaining` | Pages found but not tested |
+| `pages-left` | Pages still left after the run and any follow-ups |
+| `units` | Runs used against your plan, follow-ups included |
+| `session-id` | The run session, to continue it later |
 | `passed` | Boolean (`true` or `false`) indicating if quality gates passed |
 | `report-url` | Web link to the interactive HTML report in the WTS dashboard |
 
