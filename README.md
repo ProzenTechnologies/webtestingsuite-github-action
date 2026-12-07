@@ -99,6 +99,7 @@ Run tests with no custom GitHub Action installation required:
 | `sarif-file` | File path to write SARIF 2.1.0 output (for `upload-sarif@v3`) | No | `""` |
 | `sarif-target` | Target repository file to anchor web findings to in Code Scanning | No | `index.html` |
 | `junit-file` | File path to write JUnit XML results for CI test reporters | No | `""` |
+| `llm-json-file` | File path to write a compact, LLM-ready JSON report for your own AI coding agent | No | `""` |
 | `html-file` | File path to write a self-contained HTML report | No | `""` |
 | `timeout` | Timeout in seconds to wait for the run to finish | No | `900` |
 
