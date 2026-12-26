@@ -9,6 +9,7 @@ inputs:
   frameworks: { description: 'Comma-separated framework ids for level custom (release-readiness, performance-reliability)', default: '' }
   project-id: { description: Project to file the run under, default: '' }
   repo-path: { description: 'Directory of the checked-out repository to analyse together with the site (check it out first). Source files are uploaded; counts against the same run allowance as any run.', default: '' }
+  changed-files: { description: 'Choose the journeys for the files a change touched, using the project change map: a list of paths (one per line or comma separated; at most 2000), or auto on a pull request (the files changed since the base branch; check out with fetch-depth 0). Without a match every journey runs.', default: '' }
   fail-under: { description: Fail the job if the score is lower than this (0-100), default: '' }
   fail-on: { description: 'Fail the job if an issue of this severity or worse exists: critical, high, medium, low, none', default: none }
   min-coverage: { description: 'Fail the job if less than this share (0-100) of the pages found was tested; 100 also fails a run that left any area unchecked', default: '' }

@@ -41,8 +41,11 @@ jobs:
           sarif_file: wts.sarif
 ```
 
+### Only the journeys a change affects
+Set `changed-files` to choose journeys for the files a change touched, using the project's change map (Project > Test inputs > Change map). Use `auto` on a pull request (the files changed since the base branch, read with git: check out with `fetch-depth: 0`), or a list of paths, one per line or comma separated, for example from a changed-files step. With no match, or outside a pull request, every journey runs and the run says so. At most 2000 files.
+
 ### Analysing the repository too
-Set `repo-path` to the checked-out folder to analyse its source in the same run. The files are uploaded to your WTS workspace (dependency, build and tool folders, binaries and very large files are left out and logged; at most 3,000 files and about 7.5 MB, and hitting a limit makes the run partial). The run counts against the monthly run allowance like any other. There is no free or offline repository scan, and the API key's plan must include API access.
+Set `repo-path` to the checked-out folder to analyse its source in the same run. The files are uploaded to your WTS workspace (dependency, build and tool folders, binaries and very large files are left out and logged; at most 3,000 files and about 7.5 MB, and hitting a limit makes the run partial). The run counts against the monthly run allowance like any other. The test and coverage reports in the checkout are uploaded with it and read by Code-Level Testing: JUnit XML, Cucumber JSON (`cucumber*.json`), LCOV, Cobertura, JaCoCo (`jacoco*.xml`), Go (`coverage.out`) and `coverage-summary.json`; inside a `coverage/` folder only these report files are kept. There is no free or offline repository scan, and the API key's plan must include API access.
 
 ### Option 2: Extracted Action (no dependency on the public repository)
 From the Action zip (`/api/developer/packages/github-action` on your workspace's developer page), extracted into your repository:
@@ -91,6 +94,7 @@ Run tests with no custom GitHub Action installation required:
 | `frameworks` | Comma-separated list of framework IDs (release-readiness, performance-reliability) (used when `level: custom`) | No | `""` |
 | `project-id` | Optional WTS project ID to file the run under | No | `""` |
 | `repo-path` | Directory of the checked-out repository to analyse together with the site (run `actions/checkout` first). Source files are uploaded and the run counts against the same monthly run allowance as any other. Needs a plan with API access. | No | `""` |
+| `changed-files` | Choose the journeys for the files a change touched: `auto` on a pull request, or a list of paths (one per line or comma separated, at most 2000). Without a match every journey runs. |
 | `fail-under` | Fail the job if the score is lower than this threshold (`0`–`100`) | No | `""` |
 | `fail-on` | Fail the job if issues at or above this severity exist: `critical`, `high`, `medium`, `low`, `none` | No | `none` |
 | `min-coverage` | Fail the job if less than this share (`0`–`100`) of the pages found was tested. `100` also fails a run that left any area unchecked | No | `""` |
